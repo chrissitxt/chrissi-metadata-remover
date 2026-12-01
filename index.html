@@ -498,23 +498,23 @@ button.status:enabled:active {
 
     <label class="dropzone" id="dropzone" style="--n:2">
         <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple>
-        <svg class="i" viewBox="0 0 24 24"><path d="M15 8h.01" /><path d="M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5" /><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l3.5 3.5" /><path d="M14 14l1 -1c.679 -.653 1.473 -.829 2.214 -.526" /><path d="M19 22v-6" /><path d="M22 19l-3 -3l-3 3" /></svg>
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 8h.01" /><path d="M12.5 21h-6.5a3 3 0 0 1 -3 -3v-12a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v6.5" /><path d="M3 16l5 -5c.928 -.893 2.072 -.893 3 0l3.5 3.5" /><path d="M14 14l1 -1c.679 -.653 1.473 -.829 2.214 -.526" /><path d="M19 22v-6" /><path d="M22 19l-3 -3l-3 3" /></svg>
         <span>Drop images here, or click to browse</span>
         <span class="sub">JPEG, PNG, WebP · up to 8 files, 100 MB each</span>
     </label>
 
-    <p class="sub" id="notice" hidden></p>
+    <p class="sub" id="notice" role="status" hidden></p>
 
     <div class="card" id="review" hidden>
         <div class="summary sub" id="reviewSummary"></div>
         <div id="reviewRows"></div>
         <div class="compare" id="reviewPreview" hidden></div>
         <button class="pill ghost" id="addMore" type="button">
-            <svg class="i" viewBox="0 0 24 24"><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l0 14" /><path d="M5 12l14 0" /></svg>
             Add more files
         </button>
         <button class="pill main" id="process" type="button">
-            <svg class="i" viewBox="0 0 24 24"><path d="M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3" /><path d="M18 13.3l-6.3 -6.3" /></svg>
+            <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 20h-10.5l-4.21 -4.3a1 1 0 0 1 0 -1.41l10 -10a1 1 0 0 1 1.41 0l5 5a1 1 0 0 1 0 1.41l-9.2 9.3" /><path d="M18 13.3l-6.3 -6.3" /></svg>
             Remove metadata
         </button>
     </div>
@@ -524,7 +524,7 @@ button.status:enabled:active {
         <div class="compare" id="compare" hidden></div>
         <div class="footer">
             <span class="sub" id="batchText">Removing metadata</span>
-            <button class="status" id="batchStatus" type="button" disabled>
+            <button class="status" id="batchStatus" type="button" aria-label="Dismiss" disabled>
                 <div class="spinner"></div>
             </button>
         </div>
@@ -532,9 +532,9 @@ button.status:enabled:active {
 
     <div class="faq" style="--n:3">
         <div class="faq-item">
-            <button class="faq-question" type="button">
+            <button class="faq-question" type="button" aria-expanded="false">
                 How does it work?
-                <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></svg>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg>
             </button>
             <div class="faq-wrap"><div class="faq-inner"><div class="faq-answer">
                 <p>Just drop your files in, or click to browse. Everything is read directly in your browser, nothing gets uploaded to a server or processed anywhere else. Metadata is stripped: camera info, GPS location, timestamps and everything else stored alongside the image are removed, while the image itself stays exactly the same. Each cleaned file downloads individually as soon as it's done.</p>
@@ -542,9 +542,9 @@ button.status:enabled:active {
             </div></div></div>
         </div>
         <div class="faq-item">
-            <button class="faq-question" type="button">
+            <button class="faq-question" type="button" aria-expanded="false">
                 Why is there a limit at all?
-                <svg class="i" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></svg>
+                <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6 -6" /></svg>
             </button>
             <div class="faq-wrap"><div class="faq-inner"><div class="faq-answer">
                 <p>Everything runs locally, so there's no server cost or bandwidth to protect. The limit is about the browser itself. Every file has to be fully loaded into your browser while it's cleaned, so a large batch of huge files can genuinely slow older devices down. 8 files and 100 MB each is just a comfortable ceiling that keeps things fast and predictable, not a hard technical wall.</p>
@@ -569,12 +569,12 @@ const NOTICE_DELAY = 5000;
 
 document.documentElement.style.setProperty("--dismiss-delay", DISMISS_DELAY + "ms");
 
-const SVG = (paths, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24">${paths}</svg>`;
+const SVG = (paths, cls = "") => `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 const X_PATHS = '<path d="M18 6l-12 12" /><path d="M6 6l12 12" />';
 const X_ICON = SVG(X_PATHS);
 const CHECK_ICON = SVG('<path d="M5 12l5 5l10 -10" />', "done");
 const FAIL_ICON = SVG(X_PATHS, "failed-icon");
-const RING = '<svg class="ring" viewBox="0 0 28 28"><circle class="track" cx="14" cy="14" r="12" /><circle class="fill" cx="14" cy="14" r="12" /></svg>';
+const RING = '<svg class="ring" viewBox="0 0 28 28" aria-hidden="true"><circle class="track" cx="14" cy="14" r="12" /><circle class="fill" cx="14" cy="14" r="12" /></svg>';
 const SPINNER = '<div class="spinner"></div>';
 
 let pendingFiles = [];
@@ -959,7 +959,7 @@ function createReviewRow(file) {
         <img class="file-thumb" alt="">
         <span class="file-name"></span>
         <span class="badge sub"></span>
-        <button type="button" class="remove">${X_ICON}</button>
+        <button type="button" class="remove" aria-label="Remove file">${X_ICON}</button>
     `;
     row.querySelector(".file-thumb").src = thumbFor(file);
     row.querySelector(".file-name").textContent = `${file.name} · ${formatBytes(file.size)}`;
@@ -1124,7 +1124,8 @@ async function handleFiles(files) {
 
 document.querySelectorAll(".faq-question").forEach(btn => {
     btn.addEventListener("click", () => {
-        btn.closest(".faq-item").classList.toggle("open");
+        const isOpen = btn.closest(".faq-item").classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen);
     });
 });
 
